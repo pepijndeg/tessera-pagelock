@@ -1,0 +1,24 @@
+# What tools/preview.py shows: the data of your tiles on every kind of screen (docs/PREVIEW.md).
+# Never put a real code or secret here.
+tiles:
+  - tile: page_lock
+    name: Page Lock
+    options: { page: "Page 2", code: "1234", wrong_tries: 3, lockout_seconds: 30 }
+  - tile: page_lock
+    name: Front door
+    options: { page: "Page 2", code: "2580", wrong_tries: 3, lockout_seconds: 30 }
+    sizes: [1x1]
+  - tile: page_lock
+    name: Helper code
+    options: { page: "Page 2", code_entity: input_text.page_lock_code, wrong_tries: 3, lockout_seconds: 30 }
+    sizes: [1x1]
+  - tile: page_lock
+    name: No page yet
+    options: { page: "", code: "1234", wrong_tries: 3, lockout_seconds: 30 }
+    sizes: [2x1]
+  - tile: page_lock
+    name: No code yet
+    options: { page: "Page 2", code: "", wrong_tries: 3, lockout_seconds: 30 }
+    sizes: [2x1]
+states:
+  input_text.page_lock_code: { state: "4711", attributes: { friendly_name: Page lock code, mode: password } }
